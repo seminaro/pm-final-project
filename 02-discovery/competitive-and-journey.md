@@ -12,4 +12,4 @@ Compare the verbal or written update with the backup.
 Manually continue, report completion, or ask for confirmation.
 - **Core frustration, the exact moment the process feels most “broken”:** The process feels broken when a reassignment is 8–15 minutes late or the app crashes and erases the remaining route. The driver must stop and reconstruct the plan manually while deliveries are in progress.
 - **The evidence, a specific quote or behavior from the research that proves this:** “We keep a WhatsApp group as the real system” (UXR-02). Additionally, drivers keep paper manifests “just in case the app dies” (UXR-12), and one driver had to call the office to receive remaining stops after a crash (UXR-03).
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** [Future-state delivery-driver journey map](journey-map.md)
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** [Journey map (Markdown)](journey-map.md) · [Journey map (HTML)](journey-map.html)
