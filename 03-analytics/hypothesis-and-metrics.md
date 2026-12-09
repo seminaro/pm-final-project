@@ -6,12 +6,12 @@
 > Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
 
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role: who you are solving for (from Module 2):** A delivery driver responsible for completing multiple stops accurately and efficiently, often while working outdoors and under time pressure.
+- **Goal: what this user is ultimately trying to achieve:** Complete and document each stop quickly, keep the route on track, and receive reliable updates when the plan changes.
+- **Friction / moment of misery: the specific pain blocking their goal:** Reassignment takes 8–15 minutes to reach the driver, while app crashes can erase routes exceeding 40 stops. They may proceed in the wrong direction or lose remaining stops and resort to calling the office.
+- **Current workaround: the external tool or manual process they rely on (Module 2):** WhatsApp or text messages, phone calls to the office, paper manifests, screenshots, and manual dispatcher updates.
+- **Problem hook: your one-sentence framing of the business crisis (Module 1):** As RouteLogic has added scope, operational complexity has slowed dispatch, and the company’s biggest customer is now testing a rival. If the team does not restore frontline simplicity, a customer win for the competitor could become a broader market shift.
+- **Value proposition: the outcome your initiative promised to deliver (Module 1):** Velocity gives dispatchers a faster, simplified way to find delays, evaluate options, and reassign work without losing enterprise-scale capabilities. It must launch now to prove the product’s operational value before the largest customer completes its trial and chooses the competitor.
 
 ## Read your data snapshots
 - **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
