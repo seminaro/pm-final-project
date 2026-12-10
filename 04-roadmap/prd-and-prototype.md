@@ -14,4 +14,4 @@
 
 ## Prompt-to-prototype sprint
 - **Where the prototype revealed a gap in your PRD logic (what you updated):** _(not filled in)_
-- **Your prototype, as a link or a screenshot:** _(not filled in)_
+- **Your prototype, as a link or a screenshot:** [Interactive RouteLogic Velocity roadmap](velocity-roadmap.html)

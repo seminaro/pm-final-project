@@ -1,24 +1,20 @@
 # Roadmap, PRD & Prototype (Module 4)
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 1 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Lab 2 PRD sprint lands in `prd-and-prototype.md`.)
-
 ## Your strategic anchors
-- **Persona (Module 2): who are you solving for?:** _(not filled in)_
-- **Primary success metric (Module 3): your leading indicator:** _(not filled in)_
-- **Moment of misery (Module 2): the specific friction blocking the goal:** _(not filled in)_
-- **Guardrail metric (Module 3): what must not drop or break:** _(not filled in)_
+- **Persona (M2), who are you solving for?:** An on-duty delivery driver who needs to know which stop to serve next when dispatch changes the route or the app is interrupted.
+- **Primary success metric (M3), your leading indicator:** Reduce average time lost to route-related manual workarounds by at least 25% per driver-shift in a four-week pilot versus a two-week driver baseline. Use the same end-of-shift log in both periods, include reported zero-workaround shifts, and track missing logs separately. The M3 figure of 31 minutes/day is a broader reference, not a driver baseline.
+- **Moment of misery (M2), the specific friction blocking the goal:** Late reassignments and missing stops after a crash force drivers to check WhatsApp, call dispatch, or reconstruct the route. “I had to call the office to read them to me off a screen. Twenty minutes gone.” (Driver, UXR-03.)
+- **Guardrail metric (M3), what must not drop or break:** Driver Core Dispatch CSAT must not decline from the pilot group’s pre-pilot score. M3 reference: 4.3/5. Use the same survey question and scale before and during the pilot.
 
 ## Scan the backlog & set a human baseline
-- **Your instinctive "quick wins" before touching the AI (2 to 3 feature IDs and why):** _(not filled in)_
+- **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** B6 Driver Alert Notifications is the clearest quick-win candidate: an alert that opens the updated assignment in the Live Dispatch Board directly targets the driver’s route-change workaround. B5 Step Progress Indicator is low effort, but does not help the driver know which stop to serve next, so it is not a quick win for this problem and remains in LATER.
 
 ## Audit, override & decide
-- **Where you overrode the AI (feature, old and new score, why):** _(not filled in)_
-- **Did the AI over-value a Sales or Engineering request your Module 2 interviews do not support?:** _(not filled in)_
-- **Did it underweight something your Module 3 cohort or funnel data strongly supports?:** _(not filled in)_
+- **Where did you override the AI? (feature + old vs. new score + why):** The source roadmap does not record an earlier AI score, so an old-to-new score comparison is unavailable. The final score for B6 Driver Alert Notifications is Value 5 / Effort 2 (Quick Win); I selected it for NOW because it directly addresses the driver route-change workaround. I kept its scope to an alert that opens the updated assignment and deferred compliance flags.
+- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** The source does not identify which items originated from Sales or Engineering, so I can’t attribute a request to either team. B4 Mobile-First Coordinator Dashboard was cut: a broad coordinator redesign may help upstream, but it does not ensure the updated route reaches the driver or remains available after a crash. B8 Fleet Analytics Manager View was also cut because executive drill-down does not help drivers recover their route mid-shift.
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** M3 shows a major coordinator compliance bottleneck (14.6 minutes versus a 3-minute benchmark) and route assignment taking 8.2 minutes versus 4 minutes. Those findings support workflow friction, but are coordinator-level and do not directly measure the driver handoff. I kept the pilot focused on B6, while explicitly deferring the compliance checklist rather than treating the coordinator bottleneck as solved.
 
 ## Generate your interactive roadmap
-- **Your "Now" lane: the 2 to 3 quick wins you will build first:** _(not filled in)_
-- **What you cut, and the "no" you are protecting the scope from:** _(not filled in)_
-- **Prototype or roadmap screenshot link:** _(not filled in)_
+- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** B6 Driver Alert Notifications — in the four-week pilot across three accounts, a route-change alert opens the updated assignment directly in the Live Dispatch Board. This is the single committed pilot feature; NEXT/GA scope remains open until pilot results are reviewed.
+- **What I cut, and the “no” I’m protecting the scope from:** Cut B1 One-Click Compliance Checklist, B2 Smart Daily Report Auto-Fill, B3 Shift Handoff Wizard, B4 Mobile-First Coordinator Dashboard, B8 Fleet Analytics Manager View, and B9 Compliance Audit Trail Export. This protects the pilot from compliance/reporting work, broad coordinator redesign, and manager analytics that do not directly reduce driver route-change confusion or route reconstruction.
+- **Prototype/roadmap screenshot link (paste into your deliverables):** [RouteLogic Velocity interactive roadmap](velocity-roadmap.html)

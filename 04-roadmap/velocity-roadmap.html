@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RouteLogic Velocity roadmap: a focused four-week pilot, GA release plan, later backlog, and cut list.">
+  <title>RouteLogic Velocity — Product Roadmap</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a3a;
+      --muted: #647589;
+      --line: #dce5eb;
+      --canvas: #f3f6f7;
+      --paper: #fff;
+      --navy: #102b3c;
+      --teal: #087e83;
+      --teal-soft: #e2f4f1;
+      --blue: #4775a7;
+      --blue-soft: #eaf1fb;
+      --amber: #a45b0a;
+      --amber-soft: #fff2dc;
+      --rose: #ad4350;
+      --rose-soft: #fff0ef;
+      --shadow: 0 12px 30px rgb(23 42 58 / 7%);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1500px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 56px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 4vw, 48px);
+      border-radius: 26px;
+      background: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      position: absolute;
+      top: -185px;
+      right: -80px;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 42px rgb(255 255 255 / 4%), 0 0 0 84px rgb(255 255 255 / 3%);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-top, .section-top, .lane-heading, .card-top, .toolbar, .legend, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .eyebrow { margin: 0 0 10px; color: #83d9cd; font-size: .73rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.1rem, 5vw, 4rem); letter-spacing: -.05em; line-height: 1.02; }
+    .subtitle { max-width: 720px; margin: 14px 0 0; color: #d2e0e6; font-size: 1rem; }
+    .team-pill { flex: 0 0 auto; padding: 10px 14px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; background: rgb(255 255 255 / 7%); color: #f3f8fa; font-size: .82rem; }
+    .team-pill strong { color: #98e3d8; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 760px; margin-top: 28px; }
+    .summary-item { padding: 13px 15px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 14px; background: rgb(255 255 255 / 6%); }
+    .summary-item span { display: block; color: #a9c2ce; font-size: .68rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .summary-item strong { display: block; margin-top: 3px; font-size: 1.02rem; }
+    .section-top { align-items: end; margin: 34px 0 15px; }
+    .section-top h2 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); letter-spacing: -.03em; }
+    .section-top p { max-width: 600px; margin: 0; color: var(--muted); font-size: .87rem; }
+    .toolbar { flex-wrap: wrap; margin: 18px 0 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter-btn { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: #516477; font-size: .78rem; font-weight: 750; transition: .18s ease; }
+    .filter-btn:hover { border-color: #9ab6c2; }
+    .filter-btn[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .search-wrap { position: relative; width: min(310px, 100%); }
+    .search-wrap::before { position: absolute; top: 50%; left: 13px; color: #728396; content: "⌕"; font-size: 1.25rem; transform: translateY(-53%); }
+    .search { width: 100%; padding: 9px 13px 9px 36px; border: 1px solid var(--line); border-radius: 999px; outline: none; background: var(--paper); color: var(--ink); font-size: .82rem; }
+    .search:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(8 126 131 / 12%); }
+    .legend { justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; color: var(--muted); font-size: .74rem; }
+    .legend-label { margin-right: 3px; font-weight: 750; }
+    .quadrant { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; font-size: .65rem; font-weight: 850; letter-spacing: .02em; white-space: nowrap; }
+    .q-now { background: var(--teal-soft); color: #08716e; }
+    .q-next { background: var(--blue-soft); color: #3e6091; }
+    .q-later { background: var(--amber-soft); color: #92510a; }
+    .q-cut { background: var(--rose-soft); color: #a13d49; }
+    .priority-map { margin: 22px 0 30px; padding: 21px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: 0 5px 18px rgb(23 42 58 / 4%); }
+    .priority-map-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 15px; }
+    .priority-map-head h2 { margin: 0; font-size: 1.2rem; letter-spacing: -.025em; }
+    .priority-map-head p { max-width: 610px; margin: 0; color: var(--muted); font-size: .79rem; }
+    .quadrant-layout { display: grid; }
+    .quadrant-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(112px, auto)); gap: 8px; }
+    .quadrant-cell { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px; border: 1px solid transparent; border-radius: 14px; text-align: left; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+    .quadrant-cell:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgb(23 42 58 / 8%); }
+    .quadrant-cell:focus-visible { outline: 3px solid #264e68; outline-offset: 2px; }
+    .quadrant-cell.q-now { border-color: #b6ded8; background: var(--teal-soft); }
+    .quadrant-cell.q-next { border-color: #c9d8ec; background: var(--blue-soft); }
+    .quadrant-cell.q-later { border-color: #ead9b9; background: var(--amber-soft); }
+    .quadrant-cell.q-cut { border-color: #efd0cf; background: var(--rose-soft); }
+    .quadrant-cell-top { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; }
+    .quadrant-cell strong { color: var(--ink); font-size: .92rem; }
+    .quadrant-cell p { margin: 0; color: #526579; font-size: .75rem; }
+    .quadrant-cell .quadrant { background: rgb(255 255 255 / 70%); }
+    .map-count { color: #607387; font-size: .66rem; font-weight: 800; }
+    .roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .lane { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #eaf0f2; }
+    .lane.now { background: #e5f2ef; }
+    .lane.next { background: #eaf0f7; }
+    .lane.later { background: #f2efe8; }
+    .lane-head { padding: 17px 17px 14px; border-bottom: 1px solid rgb(23 42 58 / 8%); }
+    .lane-heading { justify-content: flex-start; gap: 10px; }
+    .lane-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgb(8 126 131 / 12%); }
+    .next .lane-dot { background: var(--blue); box-shadow: 0 0 0 4px rgb(71 117 167 / 12%); }
+    .later .lane-dot { background: var(--amber); box-shadow: 0 0 0 4px rgb(164 91 10 / 12%); }
+    .lane-heading h3 { margin: 0; font-size: 1.03rem; letter-spacing: .02em; }
+    .lane-count { margin-left: auto; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / 75%); color: #526579; font-size: .7rem; font-weight: 800; }
+    .lane-meta { margin: 6px 0 0 20px; color: #67798b; font-size: .75rem; }
+    .cards { display: grid; gap: 10px; padding: 11px; }
+    .feature-card { overflow: hidden; border: 1px solid #e1e8eb; border-radius: 14px; background: var(--paper); box-shadow: 0 4px 12px rgb(23 42 58 / 4%); transition: transform .18s ease, box-shadow .18s ease; }
+    .feature-card:hover { transform: translateY(-2px); box-shadow: 0 9px 20px rgb(23 42 58 / 8%); }
+    .card-main { padding: 14px 14px 12px; }
+    .card-top { align-items: start; gap: 9px; }
+    .feature-id { display: block; margin-bottom: 3px; color: #7a8b99; font-size: .66rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase; }
+    .feature-card h4 { margin: 0; font-size: .94rem; line-height: 1.3; }
+    .rationale { margin: 10px 0 0; color: #596c7f; font-size: .79rem; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; }
+    .priority-label { color: #778796; font-size: .68rem; font-weight: 700; }
+    .detail-toggle { padding: 5px 8px; border: 0; border-radius: 7px; background: #f1f5f6; color: #506477; font-size: .69rem; font-weight: 800; }
+    .detail-toggle:hover { background: #e4edef; }
+    .detail { max-height: 0; overflow: hidden; border-top: 0 solid #edf1f3; color: #586c7f; font-size: .77rem; transition: max-height .22s ease, padding .22s ease; }
+    .feature-card.expanded .detail { max-height: 150px; padding: 10px 14px 13px; border-top-width: 1px; }
+    .empty-state { display: none; margin: 0 11px 11px; padding: 19px 14px; border: 1px dashed #c5d0d5; border-radius: 12px; color: #748493; font-size: .8rem; text-align: center; }
+    .lane.filtered-empty .empty-state { display: block; }
+    .next-empty { margin: 11px; padding: 21px 16px; border: 1px dashed #b8c8d8; border-radius: 13px; color: #677b8e; font-size: .82rem; text-align: center; }
+    .next-empty strong { display: block; margin-bottom: 4px; color: #415a70; }
+    .cut-section { margin-top: 34px; padding: 22px; border: 1px solid #efd4d3; border-radius: 20px; background: #fffafa; }
+    .cut-section .section-top { margin: 0 0 16px; }
+    .cut-title { display: flex; align-items: center; gap: 10px; }
+    .cut-title h2 { margin: 0; font-size: 1.35rem; }
+    .cut-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--rose-soft); color: var(--rose); font-weight: 900; }
+    .cut-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .cut-card { padding: 14px; border: 1px solid #f0dfde; border-radius: 13px; background: #fff; }
+    .cut-card .card-top { align-items: center; }
+    .cut-card h3 { margin: 0; font-size: .85rem; }
+    .cut-card p { margin: 9px 0 0; color: #687889; font-size: .76rem; }
+    .cut-card[hidden], .feature-card[hidden] { display: none; }
+    .footer-row { flex-wrap: wrap; margin-top: 24px; color: var(--muted); font-size: .75rem; }
+    .footer-row p { margin: 0; }
+    .print-button { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: #4c6275; font-size: .75rem; font-weight: 750; }
+    .print-button:hover { border-color: #a6b7c0; }
+    @media (max-width: 1050px) {
+      .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lane.later { grid-column: 1 / -1; }
+      .lane.later .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .shell { width: min(100% - 28px, 600px); padding-top: 14px; }
+      .hero { border-radius: 19px; }
+      .hero-top, .section-top { align-items: start; flex-direction: column; }
+      .priority-map { padding: 15px; }
+      .priority-map-head { align-items: start; flex-direction: column; gap: 5px; }
+      .quadrant-grid { grid-template-rows: repeat(2, minmax(130px, auto)); gap: 6px; }
+      .quadrant-cell { padding: 10px; }
+      .quadrant-cell strong { font-size: .83rem; }
+      .quadrant-cell p { font-size: .7rem; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .summary-item { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+      .summary-item strong { margin: 0; text-align: right; }
+      .roadmap { grid-template-columns: 1fr; }
+      .lane.later { grid-column: auto; }
+      .lane.later .cards { grid-template-columns: 1fr; }
+      .cut-grid { grid-template-columns: 1fr; }
+      .toolbar { align-items: stretch; }
+      .search-wrap { width: 100%; }
+      .cut-section { padding: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      body { background: white; }
+      .shell { width: 100%; padding: 0; }
+      .hero { border-radius: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .toolbar, .detail-toggle, .print-button { display: none !important; }
+      .roadmap { grid-template-columns: repeat(3, 1fr); }
+      .lane.later { grid-column: auto; }
+      .lane.later .cards { grid-template-columns: 1fr; }
+      .lane, .feature-card, .cut-card, .cut-section { break-inside: avoid; box-shadow: none; }
+      .feature-card[hidden], .cut-card[hidden] { display: block !important; }
+      .detail { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">RouteLogic Velocity · Product roadmap</p>
+          <h1>Make the current route unmistakable.</h1>
+          <p class="subtitle">A focused plan to help drivers see and confirm mid-shift changes in the Live Dispatch Board—without adding workflow noise.</p>
+        </div>
+        <div class="team-pill"><strong>Team</strong> · 2 engineers · 1 designer · 1 CS lead</div>
+      </div>
+      <div class="summary-grid" aria-label="Roadmap overview">
+        <div class="summary-item"><span>Now</span><strong>4-week pilot · 3 accounts</strong></div>
+        <div class="summary-item"><span>Next</span><strong>GA release · weeks 5–8</strong></div>
+        <div class="summary-item"><span>Later</span><strong>Prioritized backlog</strong></div>
+      </div>
+    </header>
+
+    <section class="priority-map" aria-labelledby="priority-map-title">
+      <div class="priority-map-head">
+        <div><p class="eyebrow" style="color: var(--teal); margin-bottom: 5px;">At a glance</p><h2 id="priority-map-title">Roadmap priority quadrant</h2></div>
+        <p>This is a sequencing map based on your finalized scope—not an impact/effort score. Select a quadrant to filter the roadmap below.</p>
+      </div>
+      <div class="quadrant-layout">
+        <div class="quadrant-grid" role="group" aria-label="Roadmap priority quadrants">
+          <button class="quadrant-cell q-now" type="button" data-quadrant-filter="now" aria-label="Filter to Q1 Now, high fit and ready for pilot">
+            <span class="quadrant-cell-top"><span class="quadrant">Q1 · NOW</span><span class="map-count">1 feature</span></span>
+            <strong>High fit · pilot now</strong>
+            <p>Directly addresses the driver route-change handoff.</p>
+          </button>
+          <button class="quadrant-cell q-next" type="button" data-quadrant-filter="next" aria-label="Filter to Q2 Next, high fit and pending pilot evidence">
+            <span class="quadrant-cell-top"><span class="quadrant">Q2 · NEXT</span><span class="map-count">0 committed</span></span>
+            <strong>High fit · decide after pilot</strong>
+            <p>GA scope stays open until the pilot provides evidence.</p>
+          </button>
+          <button class="quadrant-cell q-cut" type="button" data-quadrant-filter="cut" aria-label="Filter to Q4 Cut, lower fit and out of current scope">
+            <span class="quadrant-cell-top"><span class="quadrant">Q4 · CUT</span><span class="map-count">6 items</span></span>
+            <strong>Lower fit · out of scope</strong>
+            <p>Protects the pilot from adjacent or unrelated work.</p>
+          </button>
+          <button class="quadrant-cell q-later" type="button" data-quadrant-filter="later" aria-label="Filter to Q3 Later, lower fit and backlog">
+            <span class="quadrant-cell-top"><span class="quadrant">Q3 · LATER</span><span class="map-count">3 features</span></span>
+            <strong>Adjacent fit · backlog</strong>
+            <p>Revisit after validating the route-change problem.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="roadmap-heading">
+      <div class="section-top">
+        <div><p class="eyebrow" style="color: var(--teal); margin-bottom: 5px;">Sequenced bets</p><h2 id="roadmap-heading">Roadmap lanes</h2></div>
+        <p>One pilot feature is selected. NEXT is intentionally empty until the pilot results inform GA scope.</p>
+      </div>
+
+      <div class="toolbar" aria-label="Roadmap controls">
+        <div class="filters" role="group" aria-label="Filter roadmap by lane">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All items</button>
+          <button class="filter-btn" type="button" data-filter="now" aria-pressed="false">Now</button>
+          <button class="filter-btn" type="button" data-filter="next" aria-pressed="false">Next</button>
+          <button class="filter-btn" type="button" data-filter="later" aria-pressed="false">Later</button>
+          <button class="filter-btn" type="button" data-filter="cut" aria-pressed="false">Cut list</button>
+        </div>
+        <label class="search-wrap"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Search roadmap items</span><input class="search" id="roadmap-search" type="search" placeholder="Search features or rationale…" autocomplete="off"></label>
+      </div>
+
+      <div class="roadmap" id="roadmap-board">
+        <section class="lane now" data-lane="now" aria-labelledby="now-heading">
+          <div class="lane-head">
+            <div class="lane-heading"><span class="lane-dot" aria-hidden="true"></span><h3 id="now-heading">NOW</h3><span class="lane-count">1 feature</span></div>
+            <p class="lane-meta">Pilot · 4 weeks · 3 accounts</p>
+          </div>
+          <div class="cards">
+            <article class="feature-card" data-search="b6 driver alert notifications route-change alert updated assignment live dispatch board whatsapp call workaround compliance flags">
+              <div class="card-main">
+                <div class="card-top"><div><span class="feature-id">B6 · Pilot</span><h4>Driver Alert Notifications</h4></div><span class="quadrant q-now">Q1 · NOW</span></div>
+                <p class="rationale">A route-change alert that opens the updated assignment in the Live Dispatch Board directly targets the WhatsApp and call workaround; defer compliance flags.</p>
+                <div class="card-bottom"><span class="priority-label">Directly targets route-change handoff</span><button class="detail-toggle" type="button" aria-expanded="false">More context</button></div>
+              </div>
+              <div class="detail">Pilot with 3 accounts for four weeks. Keep the alert actionable: open the current assignment in the familiar Live Dispatch Board. Drivers should acknowledge route changes only when safely stopped.</div>
+            </article>
+          </div>
+          <p class="empty-state">No matching NOW items.</p>
+        </section>
+
+        <section class="lane next" data-lane="next" aria-labelledby="next-heading">
+          <div class="lane-head">
+            <div class="lane-heading"><span class="lane-dot" aria-hidden="true"></span><h3 id="next-heading">NEXT</h3><span class="lane-count">0 features</span></div>
+            <p class="lane-meta">GA release · weeks 5–8</p>
+          </div>
+          <div class="next-empty"><strong>No features committed yet</strong>Use pilot evidence to decide what belongs in GA.</div>
+          <p class="empty-state">No matching NEXT items.</p>
+        </section>
+
+        <section class="lane later" data-lane="later" aria-labelledby="later-heading">
+          <div class="lane-head">
+            <div class="lane-heading"><span class="lane-dot" aria-hidden="true"></span><h3 id="later-heading">LATER</h3><span class="lane-count">3 features</span></div>
+            <p class="lane-meta">Backlog · revisit after pilot learning</p>
+          </div>
+          <div class="cards">
+            <article class="feature-card" data-search="b5 step progress indicator coordinators workflow where drivers next stop">
+              <div class="card-main">
+                <div class="card-top"><div><span class="feature-id">B5 · Backlog</span><h4>Step Progress Indicator</h4></div><span class="quadrant q-later">Q3 · LATER</span></div>
+                <p class="rationale">Cheap to build, but showing coordinators where they are in a workflow doesn’t tell drivers which stop to serve next.</p>
+                <div class="card-bottom"><span class="priority-label">Low effort, indirect user value</span><button class="detail-toggle" type="button" aria-expanded="false">More context</button></div>
+              </div>
+              <div class="detail">Revisit only if research shows workflow visibility is contributing to a separate, measurable coordinator problem.</div>
+            </article>
+            <article class="feature-card" data-search="b7 contextual ai eta display inline eta prediction assignment changed restore missing stops">
+              <div class="card-main">
+                <div class="card-top"><div><span class="feature-id">B7 · Backlog</span><h4>Contextual AI ETA Display</h4></div><span class="quadrant q-later">Q3 · LATER</span></div>
+                <p class="rationale">An inline ETA may make a prediction easier to find, but it won’t tell a driver that the assignment changed or restore missing stops.</p>
+                <div class="card-bottom"><span class="priority-label">Does not resolve route continuity</span><button class="detail-toggle" type="button" aria-expanded="false">More context</button></div>
+              </div>
+              <div class="detail">Keep separate from the route-change notification problem; reconsider if ETA visibility emerges as a validated blocker.</div>
+            </article>
+            <article class="feature-card" data-search="b10 in-app coordinator training reduce errors delayed update app loses remaining stops">
+              <div class="card-main">
+                <div class="card-top"><div><span class="feature-id">B10 · Backlog</span><h4>In-App Coordinator Training</h4></div><span class="quadrant q-later">Q3 · LATER</span></div>
+                <p class="rationale">Training may reduce some coordinator errors, but it won’t fix a delayed update or an app that loses the remaining stops.</p>
+                <div class="card-bottom"><span class="priority-label">Enablement, not a reliability fix</span><button class="detail-toggle" type="button" aria-expanded="false">More context</button></div>
+              </div>
+              <div class="detail">Training may complement a reliable handoff later; it cannot substitute for correct and timely route state in the app.</div>
+            </article>
+          </div>
+          <p class="empty-state">No matching LATER items.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="cut-section" data-lane="cut" aria-labelledby="cut-heading">
+      <div class="section-top">
+        <div class="cut-title"><span class="cut-icon" aria-hidden="true">×</span><div><p class="eyebrow" style="color: var(--rose); margin-bottom: 4px;">Protected scope</p><h2 id="cut-heading">Cut List</h2></div></div>
+        <p>Explicitly out of this pilot so the small team can focus on the driver handoff problem.</p>
+      </div>
+      <div class="cut-grid">
+        <article class="cut-card" data-search="b1 one-click compliance checklist compliance 14.6 minutes coordinator bottleneck driver route updates recover missing stops">
+          <div class="card-top"><div><span class="feature-id">B1 · Cut</span><h3>One-Click Compliance Checklist</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>The 14.6-minute compliance step is a coordinator bottleneck; shortening it doesn’t help drivers get route updates or recover missing stops.</p>
+        </article>
+        <article class="cut-card" data-search="b2 smart daily report auto-fill reporting automation pilot capacity calls messages route reconstruction">
+          <div class="card-top"><div><span class="feature-id">B2 · Cut</span><h3>Smart Daily Report Auto-Fill</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>Report automation consumes pilot capacity without reducing calls, messages, or route reconstruction for drivers.</p>
+        </article>
+        <article class="cut-card" data-search="b3 shift handoff wizard time saving drivers mid-shift changes">
+          <div class="card-top"><div><span class="feature-id">B3 · Cut</span><h3>Shift Handoff Wizard</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>A cleaner shift handoff could prevent some confusion, but the stated time saving is not evidence that drivers get mid-shift changes sooner.</p>
+        </article>
+        <article class="cut-card" data-search="b4 mobile-first coordinator dashboard broad redesign updated route reaches driver crash">
+          <div class="card-top"><div><span class="feature-id">B4 · Cut</span><h3>Mobile-First Coordinator Dashboard</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>Faster coordinator access might help upstream, but a broad redesign doesn’t ensure the updated route reaches the driver or remains available after a crash.</p>
+        </article>
+        <article class="cut-card" data-search="b8 fleet analytics manager view executive drill-down driver current route mid-shift">
+          <div class="card-top"><div><span class="feature-id">B8 · Cut</span><h3>Fleet Analytics Manager View</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>Executive drill-down may serve managers, but it won’t help a driver recover the current route mid-shift.</p>
+        </article>
+        <article class="cut-card" data-search="b9 compliance audit trail export enterprise need route-related workaround minutes pilot">
+          <div class="card-top"><div><span class="feature-id">B9 · Cut</span><h3>Compliance Audit Trail Export</h3></div><span class="quadrant q-cut">Q4 · CUT</span></div>
+          <p>Audit export serves a separate enterprise need and doesn’t reduce the route-related workaround minutes the pilot measures.</p>
+        </article>
+      </div>
+      <p class="empty-state">No matching Cut List items.</p>
+    </section>
+
+    <footer class="footer-row">
+      <p>RouteLogic Velocity · Planning view · NOW is the only committed pilot scope; NEXT depends on pilot evidence.</p>
+      <button class="print-button" type="button" id="print-roadmap">Print / Save as PDF</button>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const filterButtons = [...document.querySelectorAll(".filter-btn")];
+      const searchInput = document.querySelector("#roadmap-search");
+      const lanes = [...document.querySelectorAll(".lane")];
+      const cutSection = document.querySelector(".cut-section");
+      const printButton = document.querySelector("#print-roadmap");
+      let activeFilter = "all";
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        lanes.forEach((lane) => {
+          const laneName = lane.dataset.lane;
+          const laneIncluded = activeFilter === "all" || activeFilter === laneName;
+          const cards = [...lane.querySelectorAll(".feature-card")];
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const matches = laneIncluded && (!query || card.dataset.search.toLowerCase().includes(query));
+            card.hidden = !matches;
+            if (matches) visibleCount += 1;
+          });
+          lane.hidden = !laneIncluded;
+          lane.classList.toggle("filtered-empty", laneIncluded && cards.length > 0 && visibleCount === 0);
+        });
+
+        const cutIncluded = activeFilter === "all" || activeFilter === "cut";
+        let visibleCuts = 0;
+        cutSection.querySelectorAll(".cut-card").forEach((card) => {
+          const matches = cutIncluded && (!query || card.dataset.search.toLowerCase().includes(query));
+          card.hidden = !matches;
+          if (matches) visibleCuts += 1;
+        });
+        cutSection.hidden = !cutIncluded;
+        cutSection.classList.toggle("filtered-empty", cutIncluded && visibleCuts === 0);
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          applyFilters();
+        });
+      });
+      document.querySelectorAll("[data-quadrant-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.quadrantFilter;
+          filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.filter === activeFilter)));
+          applyFilters();
+          document.querySelector("#roadmap-heading").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      searchInput.addEventListener("input", applyFilters);
+      document.querySelectorAll(".detail-toggle").forEach((button) => {
+        button.addEventListener("click", () => {
+          const card = button.closest(".feature-card");
+          const expanded = card.classList.toggle("expanded");
+          button.setAttribute("aria-expanded", String(expanded));
+          button.textContent = expanded ? "Less context" : "More context";
+        });
+      });
+      printButton.addEventListener("click", () => window.print());
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
